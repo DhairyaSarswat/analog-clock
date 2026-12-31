@@ -3,18 +3,70 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analog Clock</title>
+    <title>Quantum Chronometer</title>
     <link rel="stylesheet" href="index.css">
     <script src="index.js" defer></script>
 </head>
 <body>
-    <main>
-        <div class="clock" role="img" aria-label="Analog clock">
-            <div class="hour-hand"></div>
-            <div class="minute-hand"></div>
-            <div class="second-hand"></div>
-            <div class="clock-center"></div>
-        </div>
+    <main class="interface">
+        <div class="ambient-grid" aria-hidden="true"></div>
+
+        <section class="chronometer" aria-label="Quantum analog chronometer">
+            <header class="top-hud">
+                <div class="hud-brand">
+                    <span class="hud-mark"></span>
+                    <div>
+                        <p>QUANTUM</p>
+                        <strong>CHRONOMETER</strong>
+                    </div>
+                </div>
+                <div class="hud-status">
+                    <span class="status-dot"></span>
+                    <span id="status-text">SYNCED</span>
+                </div>
+            </header>
+
+            <div class="clock-shell">
+                <div class="orbit orbit-outer" aria-hidden="true"></div>
+                <div class="orbit orbit-inner" aria-hidden="true"></div>
+
+                <div class="clock" role="img" aria-label="Analog clock">
+                    <div class="glass-reflection" aria-hidden="true"></div>
+                    <div class="ticks" aria-hidden="true"></div>
+
+                    <div class="dial-index index-12">12</div>
+                    <div class="dial-index index-3">3</div>
+                    <div class="dial-index index-6">6</div>
+                    <div class="dial-index index-9">9</div>
+
+                    <div class="digital-core">
+                        <time id="digital-time" datetime="">00:00:00</time>
+                        <span id="period-label">LOCAL / 24H</span>
+                    </div>
+
+                    <div class="hour-hand" aria-hidden="true"></div>
+                    <div class="minute-hand" aria-hidden="true"></div>
+                    <div class="second-hand" aria-hidden="true">
+                        <span class="second-counterweight"></span>
+                    </div>
+                    <div class="clock-center" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <footer class="bottom-hud">
+                <div class="data-cell">
+                    <span>DATE</span>
+                    <strong id="date-label">01 · 01 · 2026</strong>
+                </div>
+                <div class="waveform" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="data-cell data-cell-right">
+                    <span>ZONE</span>
+                    <strong id="zone-label">UTC +00</strong>
+                </div>
+            </footer>
+        </section>
     </main>
 </body>
 </html>
